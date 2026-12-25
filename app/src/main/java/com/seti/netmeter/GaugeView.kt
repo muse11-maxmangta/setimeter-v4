@@ -83,12 +83,12 @@ class GaugeView(context: Context) : View(context) {
         canvas.drawCircle(cx, cy, r * 0.07f, p)
         p.textSize = r * 0.32f
         p.isFakeBoldText = true
-        canvas.drawText(String.format(Locale.US, "%.2f", value), cx, cy + r * 0.48f, p)
+        canvas.drawText(String.format(Locale.US, "%.2f", value), cx, cy + r * 0.30f, p)
         p.isFakeBoldText = false
         p.clearShadowLayer()
         p.color = cyan
         p.textSize = r * 0.12f
-        canvas.drawText("مگابایت بر ثانیه", cx, cy + r * 0.68f, p)
+        canvas.drawText("مگابایت بر ثانیه", cx, cy + r * 0.50f, p)
     }
 }
 

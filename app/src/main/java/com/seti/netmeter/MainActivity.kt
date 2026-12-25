@@ -287,7 +287,7 @@ class MainActivity : Activity() {
         }
         val vpn = if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) " • VPN" else ""
         val clock = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
-        status.text = (if (caps != null) "● متصل  " else "○ ") + ltr("$operator • $type$vpn  $clock")
+        status.text = ltr("▂▄▆█ $operator • $type$vpn • $clock") + (if (caps != null) "  ● متصل" else "")
         histDown.add(s[0] / 1048576f); histUp.add(s[1] / 1048576f)
         if (histDown.size > 30) { histDown.removeAt(0); histUp.removeAt(0) }
         sparkDown.data = histDown.toList(); sparkUp.data = histUp.toList()

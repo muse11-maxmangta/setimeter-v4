@@ -49,8 +49,8 @@ object Store {
         if (Build.VERSION.SDK_INT >= 31) {
             wr = TrafficStats.getRxBytes("wlan0"); wt = TrafficStats.getTxBytes("wlan0")
         }
-        if (wr < 0) wr = (rxTotal() - mr).coerceAtLeast(0L)
-        if (wt < 0) wt = (txTotal() - mt).coerceAtLeast(0L)
+        if (wr < 0) wr = 0L
+        if (wt < 0) wt = 0L
         return longArrayOf(mr, mt, wr, wt)
     }
 

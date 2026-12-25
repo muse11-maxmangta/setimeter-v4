@@ -78,9 +78,9 @@ class MainActivity : Activity() {
             background = shape(color)
             elevation = dp(8).toFloat()
             if (Build.VERSION.SDK_INT >= 28) outlineSpotShadowColor = color
-            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setPadding(dp(8), dp(7), dp(8), dp(7))
             val lp = LinearLayout.LayoutParams(if (weight > 0f) 0 else -1, if (weight > 0f) -1 else -2, weight)
-            lp.setMargins(dp(4), dp(4), dp(4), dp(4))
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3))
             parent.addView(this, lp)
         }
 
@@ -100,7 +100,7 @@ class MainActivity : Activity() {
 
     private fun icon(parent: LinearLayout, res: Int, color: Int, s: Int = 42, click: (() -> Unit)? = null) {
         val v = ImageView(this)
-        v.setImageResource(res)
+        v.setImageResource(res); v.setColorFilter(color)
         v.setPadding(dp(8), dp(8), dp(8), dp(8))
         v.background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
@@ -147,7 +147,7 @@ class MainActivity : Activity() {
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutDirection = View.LAYOUT_DIRECTION_RTL
-            setPadding(dp(8), dp(12), dp(8), dp(16))
+            setPadding(dp(6), dp(6), dp(6), dp(10))
         }
         scroll.addView(page)
 
@@ -303,7 +303,7 @@ class MainActivity : Activity() {
             val data = (count - 1 downTo 0).map { back ->
                 val start = dayStart(back)
                 val end = if (back == 0) System.currentTimeMillis() else dayStart(back - 1)
-                Store.system(this, start, end) ?: Store.day(this, dayKey(start))
+                Store.day(this, dayKey(start))
             }
             runOnUiThread {
                 if (count != days) return@runOnUiThread

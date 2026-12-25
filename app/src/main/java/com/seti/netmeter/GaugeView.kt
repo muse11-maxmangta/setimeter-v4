@@ -30,7 +30,7 @@ class GaugeView(context: Context) : View(context) {
 
     override fun onMeasure(w: Int, h: Int) {
         val width = MeasureSpec.getSize(w)
-        setMeasuredDimension(width, (width * 0.85f).toInt())
+        setMeasuredDimension(width, (width * 0.62f).toInt())
     }
 
     private fun line(c: Canvas, angle: Double, from: Float, to: Float) {

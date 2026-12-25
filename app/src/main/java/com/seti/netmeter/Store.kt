@@ -12,8 +12,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.abs
 
-fun rxTotal() = TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
-fun txTotal() = TrafficStats.getTotalTxBytes().coerceAtLeast(0L)
+fun rxTotal(): Long { val m=TrafficStats.getMobileRxBytes().coerceAtLeast(0L); val w=if(android.os.Build.VERSION.SDK_INT>=31) TrafficStats.getRxBytes("wlan0").coerceAtLeast(0L) else 0L; return m+w }
+fun txTotal(): Long { val m=TrafficStats.getMobileTxBytes().coerceAtLeast(0L); val w=if(android.os.Build.VERSION.SDK_INT>=31) TrafficStats.getTxBytes("wlan0").coerceAtLeast(0L) else 0L; return m+w }
 fun size(b: Long): String =
     if (b >= 1L shl 30) String.format(Locale.US, "%.2f GB", b / 1073741824.0)
     else String.format(Locale.US, "%.1f MB", b / 1048576.0)

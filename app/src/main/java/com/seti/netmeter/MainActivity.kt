@@ -48,7 +48,7 @@ class MainActivity : Activity() {
     private lateinit var sparkDown: SparkView
     private lateinit var sparkUp: SparkView
     private lateinit var donut: DonutView
-    private lateinit var chart: ChartView
+    private lateinit var chart: HourlyChartView
     private lateinit var ipScore: TextView
     private lateinit var ipCountry: TextView
     private val histDown = mutableListOf<Float>()
@@ -205,7 +205,7 @@ class MainActivity : Activity() {
         ipCountry = label(ipMini, "در حال بررسی…", 15f)
         val chartCard = box(page, green)
         label(chartCard, "📊 نمودار مصرف ساعتی        امروز ▾", 16f).typeface = Typeface.DEFAULT_BOLD
-        chart = ChartView(this); chartCard.addView(chart, LinearLayout.LayoutParams(-1, dp(150)))
+        chart = HourlyChartView(this); chartCard.addView(chart, LinearLayout.LayoutParams(-1, dp(150)))
         label(chartCard, "میانگین  •  اوج مصرف  •  حداقل", 11f, gray)
         val history = box(page)
         title(history, R.drawable.ic_history, "تاریخچه مصرف", cyan)
@@ -536,7 +536,7 @@ class DonutView(context: Context) : View(context) {
         p.typeface = Typeface.DEFAULT_BOLD; c.drawText("$percent٪", width/2f, height/2f + r*0.2f, p)
     }
 }
-class ChartView(context: Context) : View(context) {
+class HourlyChartView(context: Context) : View(context) {
     var data: List<Float> = emptyList()
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     override fun onDraw(c: Canvas) {

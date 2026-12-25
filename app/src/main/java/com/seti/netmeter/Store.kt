@@ -67,11 +67,12 @@ object Store {
         val cur = counters()
         val boot = now - SystemClock.elapsedRealtime()
         val rebooted = abs(boot - p.getLong("boot", boot)) > 120000
-        val first = !p.contains("last0")
+        val first = !p.contains("last0") || !p.contains("v6")
+        if (!p.contains("v6")) p.edit().remove("d$key").putBoolean("v6", true).apply()
         val sameDay = p.getString("day", "") == key
         val delta = LongArray(4) {
             val last = p.getLong("last$it", cur[it])
-            if (first || !sameDay) 0L else if (rebooted || cur[it] < last) cur[it] else cur[it] - last
+            if (first || !sameDay || rebooted || cur[it] < last) 0L else cur[it] - last
         }
         val total = day(c, key)
         for (i in 0..3) total[i] += delta[i]

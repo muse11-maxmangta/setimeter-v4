@@ -64,15 +64,16 @@ class GaugeView(context: Context) : View(context) {
 
         p.color = Color.parseColor("#6FA8C0")
         p.strokeWidth = r * 0.012f
-        for (i in 0..40) line(canvas, 150.0 + i * 6, r * if (i % 10 == 0) 0.83f else 0.87f, r * 0.91f)
+        for (i in 0..50) line(canvas, 150.0 + i * 4.8, r * if (i % 5 == 0) 0.82f else 0.87f, r * 0.91f)
 
         p.style = Paint.Style.FILL
         p.textAlign = Paint.Align.CENTER
         p.textSize = r * 0.11f
         p.color = Color.WHITE
-        for (i in 0..4) {
-            val a = Math.toRadians(150.0 + i * 60)
-            canvas.drawText(String.format(Locale.US, "%.0f", max * i / 4),
+        p.textSize = r * 0.085f
+        for (i in 0..10) {
+            val a = Math.toRadians(150.0 + i * 24)
+            canvas.drawText(String.format(Locale.US, "%.0f", max * i / 10),
                 cx + (cos(a) * r * 0.72).toFloat(), cy + (sin(a) * r * 0.72).toFloat(), p)
         }
 

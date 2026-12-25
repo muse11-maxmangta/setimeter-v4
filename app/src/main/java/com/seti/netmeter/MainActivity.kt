@@ -69,18 +69,18 @@ class MainActivity : Activity() {
         GradientDrawable.Orientation.TL_BR,
         intArrayOf(Color.parseColor("#1E1B4B"), Color.parseColor("#070312"))).apply {
         cornerRadius = dp(radius).toFloat()
-        setStroke(dp(1), tint(color, 150))
+        setStroke(dp(2), tint(color, 150))
     }
 
     private fun box(parent: LinearLayout, color: Int = cyan, weight: Float = 0f) =
         LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = shape(color)
-            elevation = dp(8).toFloat()
+            elevation = dp(6).toFloat()
             if (Build.VERSION.SDK_INT >= 28) outlineSpotShadowColor = color
-            setPadding(dp(8), dp(7), dp(8), dp(7))
+            setPadding(dp(6), dp(5), dp(6), dp(5))
             val lp = LinearLayout.LayoutParams(if (weight > 0f) 0 else -1, if (weight > 0f) -1 else -2, weight)
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3))
+            lp.setMargins(dp(2), dp(2), dp(2), dp(2))
             parent.addView(this, lp)
         }
 
@@ -101,14 +101,14 @@ class MainActivity : Activity() {
     private fun icon(parent: LinearLayout, res: Int, color: Int, s: Int = 42, click: (() -> Unit)? = null) {
         val v = ImageView(this)
         v.setImageResource(res); v.setColorFilter(color)
-        v.setPadding(dp(8), dp(8), dp(8), dp(8))
+        v.setPadding(dp(6), dp(6), dp(6), dp(6))
         v.background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(tint(color, 25))
-            setStroke(dp(1), tint(color, 170))
+            setStroke(dp(2), tint(color, 170))
         }
         if (click != null) v.setOnClickListener { click() }
-        parent.addView(v, LinearLayout.LayoutParams(dp(s), dp(s)).apply { setMargins(dp(3), 0, dp(3), 0) })
+        parent.addView(v, LinearLayout.LayoutParams(dp(s), dp(s)).apply { setMargins(dp(2), 0, dp(2), 0) })
     }
 
     /** icon beside a title and a value; returns the value */
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
     private fun bar(parent: LinearLayout, color: Int) =
         ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             progressTintList = ColorStateList.valueOf(color)
-            parent.addView(this, LinearLayout.LayoutParams(-1, dp(12)))
+            parent.addView(this, LinearLayout.LayoutParams(-1, dp(9)))
         }
 
     private fun title(parent: LinearLayout, res: Int, s: String, color: Int) {
@@ -147,7 +147,7 @@ class MainActivity : Activity() {
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutDirection = View.LAYOUT_DIRECTION_RTL
-            setPadding(dp(6), dp(6), dp(6), dp(10))
+            setPadding(dp(4), dp(4), dp(4), dp(7))
         }
         scroll.addView(page)
 
@@ -174,8 +174,8 @@ class MainActivity : Activity() {
         up = tile(speeds, R.drawable.ic_upload, "آپلود • ارسال لحظه‌ای", green, 1f)
         val sparks = row(main)
         sparkDown = SparkView(this, cyan); sparkUp = SparkView(this, green)
-        sparks.addView(sparkDown, LinearLayout.LayoutParams(0, dp(54), 1f))
-        sparks.addView(sparkUp, LinearLayout.LayoutParams(0, dp(54), 1f))
+        sparks.addView(sparkDown, LinearLayout.LayoutParams(0, dp(42), 1f))
+        sparks.addView(sparkUp, LinearLayout.LayoutParams(0, dp(42), 1f))
         label(main, "▲ نسبت به قبل  •  پایدار  •  زنده ●", 11f, gray)
 
         val cards = row(page)
@@ -197,7 +197,7 @@ class MainActivity : Activity() {
         val summary = row(page)
         val usageCard = box(summary, cyan, 1f)
         label(usageCard, "مصرف امروز", 16f).typeface = Typeface.DEFAULT_BOLD
-        donut = DonutView(this); usageCard.addView(donut, LinearLayout.LayoutParams(-1, dp(110)))
+        donut = DonutView(this); usageCard.addView(donut, LinearLayout.LayoutParams(-1, dp(85)))
         val ipMini = box(summary, green, 1f)
         label(ipMini, "🛡 وضعیت IP", 16f).typeface = Typeface.DEFAULT_BOLD
         ipScore = label(ipMini, "—/100", 30f, green).apply { typeface = Typeface.DEFAULT_BOLD }
@@ -205,19 +205,19 @@ class MainActivity : Activity() {
         ipCountry = label(ipMini, "در حال بررسی…", 15f)
         val chartCard = box(page, green)
         label(chartCard, "📊 نمودار مصرف ساعتی        امروز ▾", 16f).typeface = Typeface.DEFAULT_BOLD
-        chart = HourlyChartView(this); chartCard.addView(chart, LinearLayout.LayoutParams(-1, dp(150)))
+        chart = HourlyChartView(this); chartCard.addView(chart, LinearLayout.LayoutParams(-1, dp(117)))
         label(chartCard, "میانگین  •  اوج مصرف  •  حداقل", 11f, gray)
         val history = box(page)
         title(history, R.drawable.ic_history, "تاریخچه مصرف", cyan)
         val tabs = row(history)
         for ((s, n) in listOf("هفتگی" to 7, "ماهانه" to 30)) {
             val t = label(tabs, s, 14f, cyan)
-            t.layoutParams = LinearLayout.LayoutParams(0, dp(36), 1f)
+            t.layoutParams = LinearLayout.LayoutParams(0, dp(28), 1f)
             t.background = shape(cyan)
             t.setOnClickListener { days = n; loadHistory() }
         }
         bars = BarsView(this)
-        history.addView(bars, LinearLayout.LayoutParams(-1, dp(140)))
+        history.addView(bars, LinearLayout.LayoutParams(-1, dp(109)))
         historyText = label(history, "", 13f, gray)
 
         val appCard = box(page)
@@ -232,7 +232,7 @@ class MainActivity : Activity() {
         button(ipCard, "تازه‌سازی IP", cyan) { loadIp() }
 
         val nav = row(page)
-        nav.background = shape(green, 28); nav.setPadding(dp(6), dp(8), dp(6), dp(8))
+        nav.background = shape(green, 28); nav.setPadding(dp(4), dp(6), dp(4), dp(6))
         for ((txt, res, col) in listOf(
             Triple("خانه", R.drawable.ic_home, cyan), Triple("وضعیت", R.drawable.ic_speed, green),
             Triple("کنترل", R.drawable.ic_gear, Color.parseColor("#EC4899")),
@@ -247,7 +247,7 @@ class MainActivity : Activity() {
                 else -> scroll.smoothScrollTo(0, 0) } }
             nav.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
         }
-        label(page, "ساخته شده توسط Ali Mtmd", 13f, gray).setPadding(0, dp(16), 0, 0)
+        label(page, "ساخته شده توسط Ali Mtmd", 13f, gray).setPadding(0, dp(12), 0, 0)
         setContentView(scroll)
 
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -397,7 +397,7 @@ class MainActivity : Activity() {
                     val line = row(apps)
                     val image = ImageView(this)
                     image.setImageDrawable(info?.let { pm.getApplicationIcon(it) } ?: getDrawable(R.drawable.ic_usage))
-                    line.addView(image, dp(36), dp(36))
+                    line.addView(image, dp(28), dp(28))
                     val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                     line.addView(column, LinearLayout.LayoutParams(0, -2, 1f))
                     val name = info?.let { pm.getApplicationLabel(it).toString() } ?: "سیستم / سایر"
@@ -443,7 +443,7 @@ class MainActivity : Activity() {
     private fun showIp(j: JSONObject, address: String, flag: Bitmap?, risk: Int) {
         ip.removeAllViews()
         if (flag != null) {
-            ip.addView(ImageView(this).apply { setImageBitmap(flag) }, LinearLayout.LayoutParams(-1, dp(64)))
+            ip.addView(ImageView(this).apply { setImageBitmap(flag) }, LinearLayout.LayoutParams(-1, dp(49)))
         }
         label(ip, j.optString("country", "نامشخص"), 22f).typeface = Typeface.DEFAULT_BOLD
         val cm = getSystemService(ConnectivityManager::class.java)
